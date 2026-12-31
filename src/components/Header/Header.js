@@ -22,9 +22,9 @@ function Header() {
           Prev @ <span className="highlight">Amazon</span>{" "}
         </p> */}
         <div>
-          <img className="blockM" src={Michigan}></img>
+          <img className="blockM" src={Michigan} alt="University of Michigan logo" />
           <span className="highlight bar">|</span>
-          <img className="company" src={Uber}></img>
+          <img className="company" src={Uber} alt="Uber logo" />
         </div>
       </div>
       <img src={profile} alt="headshot" className="profile-pic" />

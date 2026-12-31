@@ -6,9 +6,6 @@ import Search_Engine from "../../assets/search_engine.png";
 import Portfolio from "../../assets/portfolio.png";
 import Alt from "../../assets/accessibility.png";
 import DS from "../../assets/distributed-database.png";
-import BallotBank from "../../assets/BallotBank.png";
-import Basketball from "../../assets/basketball.png";
-import Instagram from "../../assets/instagram.png";
 import GymRat from "../../assets/gymRat.png";
 import { useState, useEffect } from "react";
 
