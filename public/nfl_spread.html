@@ -7,23 +7,47 @@
     <title>NFL Spread Results</title>
     <link rel="stylesheet" type="text/css" href="/css/style.css" />
     <script>
-      const initialYear = 2025;
-      let year = initialYear;
+      const availableYears = [2025, 2024];
+      let selectedView = "current";
+      let originalMatchupHTML = "";
 
-      function changeYear() {
-        if (year === 2024) {
-          year = initialYear;
+      async function changeYear() {
+        if (selectedView === "current") {
+          selectedView = availableYears[0];
+        } else if (selectedView === availableYears[0]) {
+          selectedView = availableYears[1];
         } else {
-          year--;
+          selectedView = "current";
         }
-        loadSpreadData(year);
-        document.getElementById(
-          "simulator-title"
-        ).textContent = `🏈 ${year} Matchup Simulator 🏈`;
-        document.getElementById("home-team").value = "";
-        document.getElementById("away-team").value = "";
-        document.getElementById("spread-result").textContent = "";
-        document.getElementById("logos").style.display = "none";
+
+        await updateView();
+        const homeTeam = document.getElementById("home-team");
+        const awayTeam = document.getElementById("away-team");
+        const spreadResult = document.getElementById("spread-result");
+        const logos = document.getElementById("logos");
+        if (homeTeam) homeTeam.value = "";
+        if (awayTeam) awayTeam.value = "";
+        if (spreadResult) spreadResult.textContent = "";
+        if (logos) logos.style.display = "none";
+      }
+
+      async function updateView() {
+        const matchupSection = document.querySelector(".matchups");
+
+        if (selectedView === "current") {
+          matchupSection.innerHTML = `
+            <h1 id="simulator-title">🏈 Current Weekly Picks 🏈</h1>
+            <div id="current-pick-grid" class="current-pick-grid">Loading picks...</div>
+          `;
+          await loadCurrentPredictions();
+          renderCurrentPredictions();
+        } else {
+          matchupSection.style.display = "block";
+          matchupSection.innerHTML = originalMatchupHTML;
+          populateDropdowns();
+          document.getElementById("simulator-title").textContent = `🏈 ${selectedView} Matchup Simulator 🏈`;
+          await loadSpreadData(selectedView);
+        }
       }
 
       function toggleTable() {
@@ -75,6 +99,29 @@
         "Washington Commanders",
       ];
       const urlMap = {
+        "Arizona Cardinals": "ari",
+        "Atlanta Falcons": "atl",
+        "Baltimore Ravens": "bal",
+        "Buffalo Bills": "buf",
+        "Carolina Panthers": "car",
+        "Chicago Bears": "chi",
+        "Cincinnati Bengals": "cin",
+        "Cleveland Browns": "cle",
+        "Dallas Cowboys": "dal",
+        "Denver Broncos": "den",
+        "Detroit Lions": "det",
+        "Houston Texans": "hou",
+        "Indianapolis Colts": "ind",
+        "Jacksonville Jaguars": "jax",
+        "Kansas City Chiefs": "kc",
+        "Miami Dolphins": "mia",
+        "Minnesota Vikings": "min",
+        "Philadelphia Eagles": "phi",
+        "Pittsburgh Steelers": "pit",
+        "Seattle Seahawks": "sea",
+        "Tampa Bay Buccaneers": "tb",
+        "Tennessee Titans": "ten",
+        "Washington Commanders": "wsh",
         "San Francisco 49ers": "sf",
         "New York Jets": "nyj",
         "New York Giants": "nyg",
@@ -87,6 +134,50 @@
       };
 
       let spreadData = {};
+      let currentPredictions = [];
+      let currentWeek = "";
+
+      async function loadCurrentPredictions() {
+        try {
+          const [predictionsResponse, metaResponse] = await Promise.all([
+            fetch("./data/nfl/current.json?ts=" + Date.now()),
+            fetch("./data/nfl/current_meta.json?ts=" + Date.now()),
+          ]);
+          if (!predictionsResponse.ok) return;
+          currentPredictions = await predictionsResponse.json();
+          const meta = metaResponse.ok ? await metaResponse.json() : {};
+          currentWeek = meta.week || "";
+        } catch (error) {
+          console.error("Error loading current NFL predictions:", error);
+        }
+      }
+
+      function renderCurrentPredictions() {
+        const container = document.getElementById("current-pick-grid");
+        if (!container) return;
+        container.innerHTML = currentPredictions.map((game) => {
+          const diff = Number(game.diff) || 0;
+          const winner = diff >= 0 ? game.home_team : game.away_team;
+          return `
+            <article class="current-pick-card">
+              <div class="current-pick-logos">
+                <img class="current-pick-logo" src="${getTeamURL(game.away_team)}" alt="${game.away_team} logo" />
+                <span class="current-pick-at">@</span>
+                <img class="current-pick-logo" src="${getTeamURL(game.home_team)}" alt="${game.home_team} logo" />
+              </div>
+              <div class="current-pick-matchup">${game.away_team} @ ${game.home_team}</div>
+              <div class="current-pick-prediction">${winner} by ${Math.abs(diff).toFixed(1)}</div>
+            </article>`;
+        }).join("");
+        const title = document.getElementById("simulator-title");
+        if (title) {
+          const weekLabel = currentWeek ? ` for Week ${currentWeek}` : "";
+          const mobileWeekLabel = currentWeek ? `Week ${currentWeek}` : "Current Week";
+          title.innerHTML = `
+            <span class="current-title-desktop">🏈 Current Weekly Picks${weekLabel} 🏈</span>
+            <span class="current-title-mobile">🏈 ${mobileWeekLabel} Picks 🏈</span>`;
+        }
+      }
 
       async function loadSpreadData(year) {
         try {
@@ -149,13 +240,33 @@
       }
 
       window.onload = async () => {
-        document.getElementById(
-          "simulator-title"
-        ).textContent = `🏈 ${year} Matchup Simulator 🏈`;
+        originalMatchupHTML = document.querySelector(".matchups").innerHTML;
         populateDropdowns();
-        await loadSpreadData(year);
+        await updateView();
       };
     </script>
+    <style>
+      .current-pick-grid { width: min(100%, 1050px); margin: 30px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+      .current-pick-card { min-width: 280px; min-height: 175px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045)); border: 1px solid rgba(97, 218, 251, 0.35); border-radius: 14px; padding: 20px 16px; color: white; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16); opacity: 0; transform: translateY(14px); animation: current-pick-fade-in 650ms ease forwards; }
+      .current-pick-logos { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 74px; }
+      .current-pick-logo { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.25)); }
+      .current-pick-at { color: #61dafb; font-size: 1.1rem; font-weight: bold; }
+      .current-pick-matchup { margin-top: 12px; font-size: 0.95rem; text-align: center; }
+      .current-pick-prediction { color: #61dafb; font-weight: bold; margin-top: 8px; text-align: center; }
+      .current-pick-card:nth-child(2) { animation-delay: 100ms; }
+      .current-pick-card:nth-child(3) { animation-delay: 200ms; }
+      .current-pick-card:nth-child(4) { animation-delay: 300ms; }
+      .current-pick-card:nth-child(5) { animation-delay: 400ms; }
+      .current-pick-card:nth-child(6) { animation-delay: 500ms; }
+      @keyframes current-pick-fade-in { to { opacity: 1; transform: translateY(0); } }
+      .current-title-mobile { display: none; }
+      @media (max-width: 640px) {
+        .current-pick-grid { grid-template-columns: minmax(0, 330px); justify-content: center; }
+        .current-pick-card { min-width: 0; }
+        .current-title-desktop { display: none; }
+        .current-title-mobile { display: inline; }
+      }
+    </style>
   </head>
   <body>
     <header>
@@ -199,7 +310,7 @@
     </div>
 
     <div class="matchups">
-      <h1 id="simulator-title">🏈 2024 Matchup Simulator 🏈</h1>
+      <h1 id="simulator-title">🏈 Current Weekly Picks 🏈</h1>
       <div class="team-row">
         <div class="team">
           <label for="away-team">Away Team</label>

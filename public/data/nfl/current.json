@@ -1,0 +1,32 @@
+[
+  {
+    "away_team": "Kansas City Chiefs",
+    "home_team": "Buffalo Bills",
+    "diff": -3.5
+  },
+  {
+    "away_team": "Detroit Lions",
+    "home_team": "Green Bay Packers",
+    "diff": 6.2
+  },
+  {
+    "away_team": "Baltimore Ravens",
+    "home_team": "Cincinnati Bengals",
+    "diff": -4.8
+  },
+  {
+    "away_team": "San Francisco 49ers",
+    "home_team": "Los Angeles Rams",
+    "diff": 2.7
+  },
+  {
+    "away_team": "Dallas Cowboys",
+    "home_team": "Philadelphia Eagles",
+    "diff": -1.9
+  },
+  {
+    "away_team": "Miami Dolphins",
+    "home_team": "New York Jets",
+    "diff": 7.4
+  }
+]
