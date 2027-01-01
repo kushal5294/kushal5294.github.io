@@ -158,15 +158,30 @@
         container.innerHTML = currentPredictions.map((game) => {
           const diff = Number(game.diff) || 0;
           const winner = diff >= 0 ? game.home_team : game.away_team;
+          const margin = Math.abs(diff).toFixed(1);
           return `
             <article class="current-pick-card">
-              <div class="current-pick-logos">
-                <img class="current-pick-logo" src="${getTeamURL(game.away_team)}" alt="${game.away_team} logo" />
-                <span class="current-pick-at">@</span>
-                <img class="current-pick-logo" src="${getTeamURL(game.home_team)}" alt="${game.home_team} logo" />
+              <div class="current-pick-card-top">
+                <span>MODEL PICK</span>
+                <span>WEEK ${currentWeek || "—"}</span>
               </div>
-              <div class="current-pick-matchup">${game.away_team} @ ${game.home_team}</div>
-              <div class="current-pick-prediction">${winner} by ${Math.abs(diff).toFixed(1)}</div>
+              <div class="current-pick-teams">
+                <div class="current-pick-team ${winner === game.away_team ? "is-winner" : ""}">
+                  <img class="current-pick-logo" src="${getTeamURL(game.away_team)}" alt="${game.away_team} logo" />
+                  <strong>${game.away_team}</strong>
+                  <small>AWAY</small>
+                </div>
+                <span class="current-pick-at">@</span>
+                <div class="current-pick-team ${winner === game.home_team ? "is-winner" : ""}">
+                  <img class="current-pick-logo" src="${getTeamURL(game.home_team)}" alt="${game.home_team} logo" />
+                  <strong>${game.home_team}</strong>
+                  <small>HOME</small>
+                </div>
+              </div>
+              <div class="current-pick-prediction">
+                <span>PROJECTED MARGIN</span>
+                <strong>${winner} by ${margin}</strong>
+              </div>
             </article>`;
         }).join("");
         const title = document.getElementById("simulator-title");
@@ -247,12 +262,22 @@
     </script>
     <style>
       .current-pick-grid { width: min(100%, 1050px); margin: 30px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
-      .current-pick-card { min-width: 280px; min-height: 175px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045)); border: 1px solid rgba(97, 218, 251, 0.35); border-radius: 14px; padding: 20px 16px; color: white; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16); opacity: 0; transform: translateY(14px); animation: current-pick-fade-in 650ms ease forwards; }
-      .current-pick-logos { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 74px; }
-      .current-pick-logo { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.25)); }
-      .current-pick-at { color: #61dafb; font-size: 1.1rem; font-weight: bold; }
-      .current-pick-matchup { margin-top: 12px; font-size: 0.95rem; text-align: center; }
-      .current-pick-prediction { color: #61dafb; font-weight: bold; margin-top: 8px; text-align: center; }
+      .current-pick-card { min-width: 280px; min-height: 235px; position: relative; z-index: 0; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(145deg, rgba(40, 67, 99, 0.96), rgba(20, 29, 45, 0.98)); border: 1px solid rgba(97, 218, 251, 0.28); border-radius: 16px; padding: 16px; color: white; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22); opacity: 0; transform: translateY(14px); animation: current-pick-fade-in 650ms ease forwards; transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+      .current-pick-card::before { content: ""; z-index: -1; position: absolute; inset: -4px; padding: 4px; background: linear-gradient(45deg, #1e3a8a, #3b82f6, #61dafb, #6a5acd, #5b21b6); background-size: 600%; filter: blur(8px); animation: glowing 20s linear infinite; transition: opacity 0.3s ease-in-out; border-radius: 19px; opacity: 0; pointer-events: none; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+      .current-pick-card::after { content: ""; z-index: 1; position: absolute; inset: 0; padding: 2px; background: linear-gradient(45deg, #1e3a8a, #3b82f6, #61dafb, #6a5acd, #5b21b6); background-size: 600%; animation: glowing 20s linear infinite; transition: opacity 0.3s ease-in-out; border-radius: 16px; opacity: 0; pointer-events: none; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+      .current-pick-card:hover { transform: translateY(-5px); border-color: rgba(97, 218, 251, 0.72); box-shadow: 0 20px 38px rgba(0, 0, 0, 0.32), 0 0 24px rgba(97, 218, 251, 0.1); }
+      .current-pick-card:hover::before, .current-pick-card:hover::after { opacity: 1; }
+      .current-pick-card-top { display: flex; justify-content: space-between; gap: 12px; color: #8ca5bf; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; }
+      .current-pick-teams { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 16px 0; }
+      .current-pick-team { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; opacity: 0.58; transition: opacity 180ms ease, transform 180ms ease; }
+      .current-pick-team.is-winner { opacity: 1; transform: scale(1.04); }
+      .current-pick-team strong { max-width: 100%; overflow: hidden; color: #eaf7ff; font-size: 0.78rem; line-height: 1.15; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+      .current-pick-team small { color: #8ca5bf; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.13em; }
+      .current-pick-logo { width: 68px; height: 68px; object-fit: contain; filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.3)); }
+      .current-pick-at { color: #61dafb; font-size: 1rem; font-weight: 900; }
+      .current-pick-prediction { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 12px; }
+      .current-pick-prediction span { color: #8ca5bf; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; }
+      .current-pick-prediction strong { color: #61dafb; font-size: 0.82rem; text-align: right; }
       .current-pick-card:nth-child(2) { animation-delay: 100ms; }
       .current-pick-card:nth-child(3) { animation-delay: 200ms; }
       .current-pick-card:nth-child(4) { animation-delay: 300ms; }
@@ -265,6 +290,10 @@
         .current-pick-card { min-width: 0; }
         .current-title-desktop { display: none; }
         .current-title-mobile { display: inline; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .current-pick-card { animation: none; opacity: 1; transform: none; transition: none; }
+        .current-pick-card:hover { transform: none; }
       }
     </style>
   </head>
