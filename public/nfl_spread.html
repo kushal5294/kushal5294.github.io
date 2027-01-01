@@ -158,6 +158,7 @@
         container.innerHTML = currentPredictions.map((game) => {
           const diff = Number(game.diff) || 0;
           const winner = diff >= 0 ? game.home_team : game.away_team;
+          const winnerName = winner.split(" ").pop();
           const margin = Math.abs(diff).toFixed(1);
           return `
             <article class="current-pick-card">
@@ -180,7 +181,7 @@
               </div>
               <div class="current-pick-prediction">
                 <span>PROJECTED MARGIN</span>
-                <strong>${winner} by ${margin}</strong>
+                <strong>${winnerName} by ${margin}</strong>
               </div>
             </article>`;
         }).join("");
