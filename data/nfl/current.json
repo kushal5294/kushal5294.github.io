@@ -1,32 +1,82 @@
 [
   {
-    "home_team": "Houston Texans",
-    "away_team": "Cleveland Browns",
-    "diff": 13.608
+    "home_team": "Cincinnati Bengals",
+    "away_team": "Baltimore Ravens",
+    "diff": 19.139
   },
   {
-    "home_team": "Kansas City Chiefs",
-    "away_team": "Miami Dolphins",
-    "diff": -11.563
+    "home_team": "Atlanta Falcons",
+    "away_team": "New Orleans Saints",
+    "diff": -7.161
+  },
+  {
+    "home_team": "Carolina Panthers",
+    "away_team": "Seattle Seahawks",
+    "diff": -3.275
+  },
+  {
+    "home_team": "Cleveland Browns",
+    "away_team": "Indianapolis Colts",
+    "diff": 14.097
   },
   {
     "home_team": "Dallas Cowboys",
-    "away_team": "Green Bay Packers",
-    "diff": 9.657
+    "away_team": "New York Giants",
+    "diff": 4.41
   },
   {
-    "home_team": "Detroit Lions",
-    "away_team": "Los Angeles Rams",
-    "diff": -7.973
+    "home_team": "Jacksonville Jaguars",
+    "away_team": "Washington Commanders",
+    "diff": 13.648
   },
   {
-    "home_team": "Buffalo Bills",
-    "away_team": "Pittsburgh Steelers",
-    "diff": -1.572
+    "home_team": "Los Angeles Chargers",
+    "away_team": "Kansas City Chiefs",
+    "diff": -17.135
+  },
+  {
+    "home_team": "Miami Dolphins",
+    "away_team": "Buffalo Bills",
+    "diff": -16.267
+  },
+  {
+    "home_team": "New England Patriots",
+    "away_team": "Denver Broncos",
+    "diff": -15.372
+  },
+  {
+    "home_team": "New York Jets",
+    "away_team": "Minnesota Vikings",
+    "diff": -3.022
   },
   {
     "home_team": "Tampa Bay Buccaneers",
+    "away_team": "Los Angeles Rams",
+    "diff": -16.448
+  },
+  {
+    "home_team": "Tennessee Titans",
+    "away_team": "Pittsburgh Steelers",
+    "diff": -12.502
+  },
+  {
+    "home_team": "Arizona Cardinals",
+    "away_team": "Las Vegas Raiders",
+    "diff": -10.656
+  },
+  {
+    "home_team": "Chicago Bears",
+    "away_team": "Detroit Lions",
+    "diff": -16.649
+  },
+  {
+    "home_team": "San Francisco 49ers",
     "away_team": "Philadelphia Eagles",
-    "diff": -2.841
+    "diff": 17.627
+  },
+  {
+    "home_team": "Green Bay Packers",
+    "away_team": "Houston Texans",
+    "diff": 12.246
   }
 ]
