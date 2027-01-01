@@ -1,82 +1,32 @@
 [
   {
-    "home_team": "Philadelphia Eagles",
-    "away_team": "Houston Texans",
-    "diff": -7.856
-  },
-  {
-    "home_team": "Chicago Bears",
-    "away_team": "Green Bay Packers",
-    "diff": 7.291
-  },
-  {
-    "home_team": "Denver Broncos",
-    "away_team": "Buffalo Bills",
-    "diff": -16.717
-  },
-  {
-    "home_team": "Seattle Seahawks",
-    "away_team": "Los Angeles Rams",
-    "diff": -4.226
-  },
-  {
-    "home_team": "Atlanta Falcons",
-    "away_team": "Tampa Bay Buccaneers",
-    "diff": -10.152
-  },
-  {
-    "home_team": "Baltimore Ravens",
+    "home_team": "Houston Texans",
     "away_team": "Cleveland Browns",
-    "diff": -9.577
-  },
-  {
-    "home_team": "Indianapolis Colts",
-    "away_team": "Cincinnati Bengals",
-    "diff": -17.198
-  },
-  {
-    "home_team": "Miami Dolphins",
-    "away_team": "Los Angeles Chargers",
-    "diff": -4.733
-  },
-  {
-    "home_team": "Minnesota Vikings",
-    "away_team": "Washington Commanders",
-    "diff": 6.066
-  },
-  {
-    "home_team": "New Orleans Saints",
-    "away_team": "Arizona Cardinals",
-    "diff": -3.808
-  },
-  {
-    "home_team": "New York Jets",
-    "away_team": "New England Patriots",
-    "diff": -6.006
-  },
-  {
-    "home_team": "Pittsburgh Steelers",
-    "away_team": "Carolina Panthers",
-    "diff": -4.76
-  },
-  {
-    "home_team": "Las Vegas Raiders",
-    "away_team": "Tennessee Titans",
-    "diff": -2.951
+    "diff": 13.608
   },
   {
     "home_team": "Kansas City Chiefs",
-    "away_team": "San Francisco 49ers",
-    "diff": -14.255
+    "away_team": "Miami Dolphins",
+    "diff": -11.563
   },
   {
     "home_team": "Dallas Cowboys",
-    "away_team": "Jacksonville Jaguars",
-    "diff": -15.816
+    "away_team": "Green Bay Packers",
+    "diff": 9.657
   },
   {
     "home_team": "Detroit Lions",
-    "away_team": "New York Giants",
-    "diff": 17.526
+    "away_team": "Los Angeles Rams",
+    "diff": -7.973
+  },
+  {
+    "home_team": "Buffalo Bills",
+    "away_team": "Pittsburgh Steelers",
+    "diff": -1.572
+  },
+  {
+    "home_team": "Tampa Bay Buccaneers",
+    "away_team": "Philadelphia Eagles",
+    "diff": -2.841
   }
 ]
