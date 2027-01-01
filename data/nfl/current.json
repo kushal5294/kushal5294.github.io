@@ -2,7 +2,7 @@
   {
     "home_team": "Cincinnati Bengals",
     "away_team": "Baltimore Ravens",
-    "diff": 0.449
+    "diff": 0.095
   },
   {
     "home_team": "Atlanta Falcons",
@@ -17,7 +17,7 @@
   {
     "home_team": "Cleveland Browns",
     "away_team": "Indianapolis Colts",
-    "diff": 9.97
+    "diff": 9.989
   },
   {
     "home_team": "Dallas Cowboys",
@@ -27,7 +27,7 @@
   {
     "home_team": "Jacksonville Jaguars",
     "away_team": "Washington Commanders",
-    "diff": 9.882
+    "diff": 9.868
   },
   {
     "home_team": "Los Angeles Chargers",
@@ -37,12 +37,12 @@
   {
     "home_team": "Miami Dolphins",
     "away_team": "Buffalo Bills",
-    "diff": 1.115
+    "diff": 0.809
   },
   {
     "home_team": "New England Patriots",
     "away_team": "Denver Broncos",
-    "diff": 9.447
+    "diff": 8.683
   },
   {
     "home_team": "New York Jets",
@@ -77,6 +77,6 @@
   {
     "home_team": "Green Bay Packers",
     "away_team": "Houston Texans",
-    "diff": -6.551
+    "diff": -6.745
   }
 ]
