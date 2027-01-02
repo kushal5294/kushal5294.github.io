@@ -135,6 +135,7 @@
 
       let spreadData = {};
       let currentPredictions = [];
+      let currentPredictionDetails = [];
       let currentWeek = "";
 
       async function loadCurrentPredictions() {
@@ -147,15 +148,56 @@
           currentPredictions = await predictionsResponse.json();
           const meta = metaResponse.ok ? await metaResponse.json() : {};
           currentWeek = meta.week || "";
+          try {
+            const detailsResponse = await fetch("./data/nfl/current_details.json?ts=" + Date.now());
+            currentPredictionDetails = detailsResponse.ok ? await detailsResponse.json() : [];
+          } catch (detailsError) {
+            currentPredictionDetails = [];
+          }
         } catch (error) {
           console.error("Error loading current NFL predictions:", error);
         }
       }
 
+      function closePickDetails() {
+        const modal = document.getElementById("current-pick-modal");
+        if (modal) modal.classList.remove("is-open");
+        document.body.classList.remove("modal-open");
+      }
+
+      function openPickDetails(index) {
+        const source = document.getElementById(`current-pick-detail-source-${index}`);
+        if (!source) return;
+        let modal = document.getElementById("current-pick-modal");
+        if (!modal) {
+          modal = document.createElement("div");
+          modal.id = "current-pick-modal";
+          modal.className = "current-pick-modal";
+          modal.innerHTML = `
+            <div class="current-pick-modal-panel" role="dialog" aria-modal="true" aria-labelledby="current-pick-modal-title">
+              <button class="current-pick-modal-close" type="button" aria-label="Close details" onclick="closePickDetails()">×</button>
+              <div class="current-pick-modal-kicker">MODEL TRANSPARENCY</div>
+              <h2 id="current-pick-modal-title">Why this pick?</h2>
+              <div id="current-pick-modal-body"></div>
+            </div>`;
+          modal.addEventListener("click", (event) => {
+            if (event.target === modal) closePickDetails();
+          });
+          document.body.appendChild(modal);
+        }
+        document.getElementById("current-pick-modal-body").innerHTML = source.innerHTML;
+        document.body.classList.add("modal-open");
+        requestAnimationFrame(() => modal.classList.add("is-open"));
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closePickDetails();
+      });
+
       function renderCurrentPredictions() {
         const container = document.getElementById("current-pick-grid");
         if (!container) return;
-        container.innerHTML = currentPredictions.map((game) => {
+        container.innerHTML = currentPredictions.map((game, gameIndex) => {
           const diff = Number(game.diff) || 0;
           const isEven = diff === 0;
           const winner = isEven ? null : diff > 0 ? game.home_team : game.away_team;
@@ -182,8 +224,36 @@
           const ariaLabel = isEven
             ? `${nickname(game.away_team)} and ${nickname(game.home_team)} even`
             : `${winnerName} favored by ${margin}`;
+          const detail = currentPredictionDetails[gameIndex];
+          const detailTeam = (teamDetail) => {
+            if (!teamDetail) return "";
+            const signals = teamDetail.signals || {};
+            const signalRows = [
+              ["Rest", signals.rest_days],
+              ["Record", signals.record_win_pct],
+              ["Margin / game", signals.margin_per_game],
+              ["SRS", signals.srs],
+              ["Offensive EPA", signals.offense_epa],
+              ["Defensive EPA", signals.defense_epa],
+              ["Lost offensive snaps", signals.lost_offense_snap_share == null ? null : `${(signals.lost_offense_snap_share * 100).toFixed(1)}%`],
+              ["Lost defensive snaps", signals.lost_defense_snap_share == null ? null : `${(signals.lost_defense_snap_share * 100).toFixed(1)}%`],
+            ].filter(([, value]) => value !== null && value !== undefined);
+            const injuries = Array.isArray(teamDetail.injuries) ? teamDetail.injuries : [];
+            return `
+              <section class="current-pick-detail-team">
+                <h4>${nickname(teamDetail.team)} signals</h4>
+                <div class="current-pick-detail-signals">${signalRows.map(([label, value]) => `<span><em>${label}</em><strong>${value}</strong></span>`).join("")}</div>
+                <h4>Reported injuries</h4>
+                <ul class="current-pick-injuries">${injuries.length ? injuries.map((injury) => `<li><span>${injury.player} <em>${injury.position || ""}</em></span><strong>${injury.status} · ${injury.impact_tier || "Impact"} (${injury.impact_score ?? "—"})</strong></li>`).join("") : '<li class="none">No reported injuries</li>'}</ul>
+              </section>`;
+          };
+          const detailsMarkup = detail && detail.home && detail.away ? `
+            <div class="current-pick-detail-source" id="current-pick-detail-source-${gameIndex}">
+              <div class="current-pick-detail-context">${detail.context?.dome ? "Indoor baseline: 72° / 0 mph" : `${detail.context?.temperature ?? "—"}° · ${detail.context?.wind ?? "—"} mph`} · ${detail.context?.weather_source || "Model context"}</div>
+              <div class="current-pick-detail-columns">${detailTeam(detail.away)}${detailTeam(detail.home)}</div>
+            </div>` : "";
           return `
-            <article class="current-pick-card">
+            <article class="current-pick-card${detail && detail.home && detail.away ? " has-details" : ""}"${detail && detail.home && detail.away ? ` tabindex="0" role="button" aria-label="Open matchup details" onclick="openPickDetails(${gameIndex})" onkeydown="if(event.key==='Enter'||event.key===' ')openPickDetails(${gameIndex})"` : ""}>
               <div class="current-pick-card-top">
                 <span class="current-pick-tier ${confidenceTier.className}">${confidenceTier.label}</span>
                 <span>WEEK ${currentWeek || "—"}</span>
@@ -214,6 +284,7 @@
                 <span>WINNER CONFIDENCE</span>
                 <strong>${confidence.toFixed(1)}%</strong>
               </div>` : ""}
+              ${detailsMarkup}
             </article>`;
         }).join("");
         const title = document.getElementById("simulator-title");
@@ -298,6 +369,8 @@
       .current-pick-card::before { content: ""; z-index: -1; position: absolute; inset: -4px; padding: 4px; background: linear-gradient(45deg, #1e3a8a, #3b82f6, #61dafb, #6a5acd, #5b21b6); background-size: 600%; filter: blur(8px); animation: glowing 20s linear infinite; transition: opacity 0.3s ease-in-out; border-radius: 19px; opacity: 0; pointer-events: none; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
       .current-pick-card::after { content: ""; z-index: 1; position: absolute; inset: 0; padding: 2px; background: linear-gradient(45deg, #1e3a8a, #3b82f6, #61dafb, #6a5acd, #5b21b6); background-size: 600%; animation: glowing 20s linear infinite; transition: opacity 0.3s ease-in-out; border-radius: 16px; opacity: 0; pointer-events: none; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
       .current-pick-card:hover { transform: translateY(-5px); border-color: rgba(97, 218, 251, 0.72); box-shadow: 0 20px 38px rgba(0, 0, 0, 0.32), 0 0 24px rgba(97, 218, 251, 0.1); }
+      .current-pick-card.has-details { cursor: pointer; }
+      .current-pick-card.has-details:focus-visible { outline: 2px solid #61dafb; outline-offset: 4px; }
       .current-pick-card:hover::before, .current-pick-card:hover::after { opacity: 1; }
       .current-pick-card-top { display: flex; justify-content: space-between; gap: 12px; color: #8ca5bf; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; }
       .current-pick-tier { color: #8ca5bf; }
@@ -328,6 +401,29 @@
       .current-pick-confidence { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(140, 165, 191, 0.18); }
       .current-pick-confidence span { color: #8ca5bf; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; }
       .current-pick-confidence strong { color: #9be7ff; font-size: 0.82rem; }
+      .current-pick-detail-source { display: none; }
+      .current-pick-detail-context { margin: 10px 0; color: #8ca5bf; font-size: 0.68rem; }
+      .current-pick-detail-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .current-pick-detail-team h4 { margin: 8px 0 5px; color: #9be7ff; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; }
+      .current-pick-detail-signals { display: grid; gap: 3px; }
+      .current-pick-detail-signals span, .current-pick-injuries li { display: flex; justify-content: space-between; gap: 7px; color: #b7c8d9; font-size: 0.66rem; }
+      .current-pick-detail-signals em, .current-pick-injuries em { color: #7891aa; font-style: normal; }
+      .current-pick-detail-signals strong, .current-pick-injuries strong { color: #eef7ff; font-weight: 700; text-align: right; }
+      .current-pick-injuries { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+      .current-pick-injuries li { padding-bottom: 3px; border-bottom: 1px solid rgba(140, 165, 191, 0.1); }
+      .current-pick-injuries .none { color: #7891aa; }
+      body.modal-open { overflow: hidden; }
+      .current-pick-modal { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 22px; background: rgba(3, 9, 18, 0); opacity: 0; pointer-events: none; transition: opacity 220ms ease, background 220ms ease; }
+      .current-pick-modal.is-open { background: rgba(3, 9, 18, 0.78); opacity: 1; pointer-events: auto; backdrop-filter: blur(8px); }
+      .current-pick-modal-panel { position: relative; width: min(860px, 100%); max-height: min(760px, calc(100vh - 44px)); overflow-y: auto; padding: 28px; border: 1px solid rgba(97, 218, 251, 0.4); border-radius: 24px; background: linear-gradient(145deg, rgba(27, 49, 75, 0.98), rgba(10, 18, 31, 0.99)); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 50px rgba(97, 218, 251, 0.14); transform: translateY(20px) scale(0.97); transition: transform 260ms cubic-bezier(.2,.8,.2,1); }
+      .current-pick-modal.is-open .current-pick-modal-panel { transform: translateY(0) scale(1); }
+      .current-pick-modal-kicker { color: #61dafb; font-size: 0.62rem; font-weight: 900; letter-spacing: 0.18em; }
+      .current-pick-modal-panel h2 { margin: 6px 0 20px; color: #eefaff; font-size: clamp(1.3rem, 3vw, 2rem); }
+      .current-pick-modal-close { position: absolute; top: 13px; right: 16px; width: 34px; height: 34px; border: 1px solid rgba(140, 165, 191, 0.28); border-radius: 50%; background: rgba(255, 255, 255, 0.05); color: #d8efff; cursor: pointer; font-size: 1.35rem; line-height: 1; transition: background 160ms ease, transform 160ms ease; }
+      .current-pick-modal-close:hover { background: rgba(97, 218, 251, 0.18); transform: rotate(90deg); }
+      .current-pick-modal .current-pick-detail-context { padding: 12px 14px; border: 1px solid rgba(140, 165, 191, 0.16); border-radius: 12px; background: rgba(255, 255, 255, 0.035); }
+      .current-pick-modal .current-pick-detail-columns { gap: 24px; }
+      .current-pick-modal .current-pick-detail-team { padding: 16px; border: 1px solid rgba(140, 165, 191, 0.16); border-radius: 16px; background: rgba(255, 255, 255, 0.035); }
       .current-pick-card:nth-child(2) { animation-delay: 100ms; }
       .current-pick-card:nth-child(3) { animation-delay: 200ms; }
       .current-pick-card:nth-child(4) { animation-delay: 300ms; }
@@ -338,8 +434,11 @@
       @media (max-width: 640px) {
         .current-pick-grid { grid-template-columns: minmax(0, 330px); justify-content: center; }
         .current-pick-card { min-width: 0; }
+        .current-pick-detail-columns { grid-template-columns: 1fr; }
         .current-title-desktop { display: none; }
         .current-title-mobile { display: inline; }
+        .current-pick-modal { padding: 12px; }
+        .current-pick-modal-panel { padding: 22px 16px; border-radius: 18px; }
       }
       @media (prefers-reduced-motion: reduce) {
         .current-pick-card { animation: none; opacity: 1; transform: none; transition: none; }
