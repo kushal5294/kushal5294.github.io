@@ -164,6 +164,12 @@
           const margin = Math.abs(diff).toFixed(1);
           const offset = Math.min(Math.abs(diff), 14) / 14 * 50;
           const favoredSide = isEven ? "even" : diff > 0 ? "home" : "away";
+          const rawConfidence = Number(game.winner_confidence_pct);
+          const rawProbability = Number(game.winner_probability);
+          const hasConfidence = Number.isFinite(rawConfidence) || Number.isFinite(rawProbability);
+          const confidence = Number.isFinite(rawConfidence)
+            ? rawConfidence
+            : Number.isFinite(rawProbability) ? rawProbability * 100 : null;
           const ariaLabel = isEven
             ? `${nickname(game.away_team)} and ${nickname(game.home_team)} even`
             : `${winnerName} favored by ${margin}`;
@@ -194,6 +200,11 @@
                 <span>PROJECTED MARGIN</span>
                 <strong>${isEven ? "Even" : `${winnerName} by ${margin}`}</strong>
               </div>
+              ${hasConfidence ? `
+              <div class="current-pick-confidence" aria-label="${confidence.toFixed(1)} percent winner confidence">
+                <span>WINNER CONFIDENCE</span>
+                <strong>${confidence.toFixed(1)}%</strong>
+              </div>` : ""}
             </article>`;
         }).join("");
         const title = document.getElementById("simulator-title");
@@ -300,6 +311,9 @@
       .current-pick-prediction { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 4px; }
       .current-pick-prediction span { color: #8ca5bf; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; }
       .current-pick-prediction strong { color: #61dafb; font-size: 0.82rem; text-align: right; }
+      .current-pick-confidence { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(140, 165, 191, 0.18); }
+      .current-pick-confidence span { color: #8ca5bf; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; }
+      .current-pick-confidence strong { color: #9be7ff; font-size: 0.82rem; }
       .current-pick-card:nth-child(2) { animation-delay: 100ms; }
       .current-pick-card:nth-child(3) { animation-delay: 200ms; }
       .current-pick-card:nth-child(4) { animation-delay: 300ms; }
