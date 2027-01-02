@@ -1,298 +1,168 @@
 [
   {
     "home": {
-      "team": "Cincinnati Bengals",
+      "team": "Houston Texans",
       "injuries": [
         {
-          "player": "Daxton Hill",
-          "position": "CB",
-          "status": "Out",
-          "severity": 1.0,
-          "snap_share": 0.082,
-          "impact_score": 96,
-          "impact_tier": "Critical"
-        },
-        {
-          "player": "Dalton Risner",
-          "position": "G",
-          "status": "Out",
-          "severity": 1.0,
-          "snap_share": 0.075,
-          "impact_score": 92,
-          "impact_tier": "Critical"
-        },
-        {
-          "player": "Cedric Johnson",
+          "player": "Jerry Hughes",
           "position": "DE",
           "status": "Out",
           "severity": 1.0,
-          "snap_share": 0.019,
-          "impact_score": 61,
+          "snap_share": 0.038,
+          "impact_score": 71,
           "impact_tier": "High"
         },
         {
-          "player": "Shemar Stewart",
+          "player": "Maliek Collins",
+          "position": "DT",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.056,
+          "impact_score": 28,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "Robert Woods",
+          "position": "WR",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.053,
+          "impact_score": 28,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "Jonathan Greenard",
           "position": "DE",
-          "status": "Out",
-          "severity": 1.0,
-          "snap_share": 0.012,
-          "impact_score": 56,
-          "impact_tier": "High"
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.05,
+          "impact_score": 27,
+          "impact_tier": "Moderate"
         },
         {
-          "player": "Swayze Bozeman",
-          "position": "LB",
-          "status": "Out",
-          "severity": 1.0,
-          "snap_share": 0.008,
-          "impact_score": 54,
-          "impact_tier": "High"
+          "player": "Sheldon Rankins",
+          "position": "DT",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.048,
+          "impact_score": 27,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "Will Anderson",
+          "position": "DE",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.05,
+          "impact_score": 27,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "Noah Brown",
+          "position": "WR",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.037,
+          "impact_score": 25,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "Andrew Beck",
+          "position": "FB",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.026,
+          "impact_score": 23,
+          "impact_tier": "Low"
         }
       ],
       "signals": {
-        "rest_days": 5,
-        "record_win_pct": 0.667,
-        "margin_per_game": 5.27,
-        "srs": 4.15,
-        "offense_epa": 84.85,
-        "defense_epa": -25.94,
-        "injury_weight": 5.0,
-        "lost_offense_snap_share": 0.075,
-        "lost_defense_snap_share": 0.12
+        "rest_days": 7,
+        "record_win_pct": 0.588,
+        "margin_per_game": 1.41,
+        "srs": 0.44,
+        "offense_epa": -6.96,
+        "defense_epa": 17.88,
+        "injury_weight": 72.15,
+        "lost_offense_snap_share": 0.0,
+        "lost_defense_snap_share": 0.0
       }
     },
     "away": {
-      "team": "Baltimore Ravens",
+      "team": "Cleveland Browns",
       "injuries": [
         {
-          "player": "Kyle Hamilton",
+          "player": "Grant Delpit",
           "position": "S",
           "status": "Out",
           "severity": 1.0,
-          "snap_share": 0.084,
-          "impact_score": 96,
-          "impact_tier": "Critical"
-        },
-        {
-          "player": "Ronnie Stanley",
-          "position": "T",
-          "status": "Out",
-          "severity": 1.0,
-          "snap_share": 0.079,
-          "impact_score": 94,
-          "impact_tier": "Critical"
-        },
-        {
-          "player": "Marlon Humphrey",
-          "position": "CB",
-          "status": "Out",
-          "severity": 1.0,
-          "snap_share": 0.062,
+          "snap_share": 0.063,
           "impact_score": 85,
           "impact_tier": "Critical"
         },
         {
-          "player": "Chidobe Awuzie",
-          "position": "CB",
+          "player": "Cedric Tillman",
+          "position": "WR",
           "status": "Out",
           "severity": 1.0,
-          "snap_share": 0.024,
-          "impact_score": 63,
+          "snap_share": 0.045,
+          "impact_score": 75,
+          "impact_tier": "Critical"
+        },
+        {
+          "player": "Dustin Hopkins",
+          "position": "K",
+          "status": "Out",
+          "severity": 1.0,
+          "snap_share": 0.0,
+          "impact_score": 50,
           "impact_tier": "High"
+        },
+        {
+          "player": "Denzel Ward",
+          "position": "CB",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.053,
+          "impact_score": 28,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "Juan Thornhill",
+          "position": "S",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.052,
+          "impact_score": 28,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "Mike Ford",
+          "position": "CB",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.014,
+          "impact_score": 20,
+          "impact_tier": "Low"
+        },
+        {
+          "player": "Pierre Strong",
+          "position": "RB",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.012,
+          "impact_score": 20,
+          "impact_tier": "Low"
         }
       ],
       "signals": {
-        "rest_days": 4,
-        "record_win_pct": 0.367,
-        "margin_per_game": -3.53,
-        "srs": -4.14,
-        "offense_epa": -0.58,
-        "defense_epa": -23.63,
-        "injury_weight": 4.0,
-        "lost_offense_snap_share": 0.079,
-        "lost_defense_snap_share": 0.169
-      }
-    },
-    "context": {
-      "home_rest": 5,
-      "away_rest": 4,
-      "temperature": 55.0,
-      "wind": 7.0,
-      "temperature_available": false,
-      "wind_available": false,
-      "roof": "open",
-      "weather_source": "Outdoor baseline",
-      "dome": false,
-      "outdoor": true,
-      "grass_surface": false,
-      "market_spread": 10.5
-    }
-  },
-  {
-    "home": {
-      "team": "Atlanta Falcons",
-      "injuries": [],
-      "signals": {
-        "rest_days": 7,
-        "record_win_pct": 0.267,
-        "margin_per_game": -7.27,
-        "srs": -5.15,
-        "offense_epa": -63.07,
-        "defense_epa": -41.96,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "away": {
-      "team": "New Orleans Saints",
-      "injuries": [],
-      "signals": {
-        "rest_days": 7,
-        "record_win_pct": 0.333,
-        "margin_per_game": -3.0,
-        "srs": -2.91,
-        "offense_epa": -5.39,
-        "defense_epa": -23.33,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "context": {
-      "home_rest": 7,
-      "away_rest": 7,
-      "temperature": 72.0,
-      "wind": 0.0,
-      "temperature_available": false,
-      "wind_available": false,
-      "roof": "closed",
-      "weather_source": "Indoor baseline",
-      "dome": true,
-      "outdoor": false,
-      "grass_surface": false,
-      "market_spread": -2.5
-    }
-  },
-  {
-    "home": {
-      "team": "Carolina Panthers",
-      "injuries": [],
-      "signals": {
-        "rest_days": 7,
-        "record_win_pct": 0.6,
-        "margin_per_game": 2.8,
-        "srs": 3.14,
-        "offense_epa": 71.22,
-        "defense_epa": -22.29,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "away": {
-      "team": "Seattle Seahawks",
-      "injuries": [],
-      "signals": {
-        "rest_days": 9,
-        "record_win_pct": 0.667,
-        "margin_per_game": 7.6,
-        "srs": 6.71,
-        "offense_epa": 19.07,
-        "defense_epa": 67.49,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "context": {
-      "home_rest": 7,
-      "away_rest": 9,
-      "temperature": 46.3,
-      "wind": 5.1,
-      "temperature_available": false,
-      "wind_available": false,
-      "roof": "open",
-      "weather_source": "Open-Meteo forecast",
-      "dome": false,
-      "outdoor": true,
-      "grass_surface": true,
-      "market_spread": -3.5
-    }
-  },
-  {
-    "home": {
-      "team": "Cleveland Browns",
-      "injuries": [],
-      "signals": {
-        "rest_days": 7,
-        "record_win_pct": 0.533,
-        "margin_per_game": -1.0,
-        "srs": -1.84,
-        "offense_epa": -19.78,
-        "defense_epa": 20.51,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "away": {
-      "team": "Indianapolis Colts",
-      "injuries": [],
-      "signals": {
-        "rest_days": 8,
-        "record_win_pct": 0.267,
-        "margin_per_game": -5.8,
-        "srs": -7.0,
-        "offense_epa": -68.06,
-        "defense_epa": -22.38,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "context": {
-      "home_rest": 7,
-      "away_rest": 8,
-      "temperature": 40.7,
-      "wind": 6.1,
-      "temperature_available": false,
-      "wind_available": false,
-      "roof": "open",
-      "weather_source": "Open-Meteo forecast",
-      "dome": false,
-      "outdoor": true,
-      "grass_surface": true,
-      "market_spread": 6.5
-    }
-  },
-  {
-    "home": {
-      "team": "Dallas Cowboys",
-      "injuries": [],
-      "signals": {
-        "rest_days": 7,
-        "record_win_pct": 0.333,
-        "margin_per_game": -1.0,
-        "srs": -2.43,
-        "offense_epa": 107.63,
-        "defense_epa": -114.85,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "away": {
-      "team": "New York Giants",
-      "injuries": [],
-      "signals": {
         "rest_days": 6,
-        "record_win_pct": 0.567,
-        "margin_per_game": -1.4,
-        "srs": -2.42,
-        "offense_epa": -8.01,
-        "defense_epa": -9.22,
-        "injury_weight": 0.0,
+        "record_win_pct": 0.647,
+        "margin_per_game": 2.0,
+        "srs": 3.33,
+        "offense_epa": -117.42,
+        "defense_epa": 142.37,
+        "injury_weight": 56.25,
         "lost_offense_snap_share": 0.0,
         "lost_defense_snap_share": 0.0
       }
@@ -309,217 +179,34 @@
       "dome": true,
       "outdoor": false,
       "grass_surface": false,
-      "market_spread": 3.0
+      "market_spread": -2.5
     }
   },
   {
     "home": {
-      "team": "Jacksonville Jaguars",
+      "team": "Kansas City Chiefs",
       "injuries": [
         {
-          "player": "Wyatt Milum",
-          "position": "G",
+          "player": "Wanya Morris",
+          "position": "T",
           "status": "Out",
           "severity": 1.0,
+          "snap_share": 0.027,
+          "impact_score": 65,
+          "impact_tier": "High"
+        },
+        {
+          "player": "Kadarius Toney",
+          "position": "WR",
+          "status": "Questionable",
+          "severity": 0.35,
           "snap_share": 0.019,
-          "impact_score": 60,
-          "impact_tier": "High"
-        },
-        {
-          "player": "Brian Thomas Jr.",
-          "position": "WR",
-          "status": "Out",
-          "severity": 1.0,
-          "snap_share": 0.0,
-          "impact_score": 50,
-          "impact_tier": "High"
-        },
-        {
-          "player": "Zach Durfee",
-          "position": "DE",
-          "status": "Out",
-          "severity": 1.0,
-          "snap_share": 0.0,
-          "impact_score": 50,
-          "impact_tier": "High"
-        },
-        {
-          "player": "Travis Hunter",
-          "position": "CB",
-          "status": "Questionable",
-          "severity": 0.35,
-          "snap_share": 0.074,
-          "impact_score": 32,
-          "impact_tier": "Moderate"
-        },
-        {
-          "player": "Ventrell Miller",
-          "position": "LB",
-          "status": "Questionable",
-          "severity": 0.35,
-          "snap_share": 0.069,
-          "impact_score": 31,
-          "impact_tier": "Moderate"
-        },
-        {
-          "player": "Jessie Bates",
-          "position": "S",
-          "status": "Questionable",
-          "severity": 0.35,
-          "snap_share": 0.0,
-          "impact_score": 18,
+          "impact_score": 21,
           "impact_tier": "Low"
         },
         {
-          "player": "LeQuint Allen Jr.",
-          "position": "RB",
-          "status": "Questionable",
-          "severity": 0.35,
-          "snap_share": 0.0,
-          "impact_score": 18,
-          "impact_tier": "Low"
-        }
-      ],
-      "signals": {
-        "rest_days": 6,
-        "record_win_pct": 0.733,
-        "margin_per_game": 9.93,
-        "srs": 8.37,
-        "offense_epa": 60.73,
-        "defense_epa": 98.79,
-        "injury_weight": 4.4,
-        "lost_offense_snap_share": 0.022,
-        "lost_defense_snap_share": 0.05
-      }
-    },
-    "away": {
-      "team": "Washington Commanders",
-      "injuries": [
-        {
-          "player": "Quan Martin",
-          "position": "S",
-          "status": "Out",
-          "severity": 1.0,
-          "snap_share": 0.05,
-          "impact_score": 78,
-          "impact_tier": "Critical"
-        },
-        {
-          "player": "Treylon Burks",
+          "player": "Justyn Ross",
           "position": "WR",
-          "status": "Out",
-          "severity": 1.0,
-          "snap_share": 0.045,
-          "impact_score": 75,
-          "impact_tier": "Critical"
-        },
-        {
-          "player": "Percy Butler",
-          "position": "S",
-          "status": "Out",
-          "severity": 1.0,
-          "snap_share": 0.006,
-          "impact_score": 53,
-          "impact_tier": "High"
-        },
-        {
-          "player": "Brandon Coleman",
-          "position": "T",
-          "status": "Questionable",
-          "severity": 0.35,
-          "snap_share": 0.089,
-          "impact_score": 35,
-          "impact_tier": "Moderate"
-        },
-        {
-          "player": "Lucas Patrick",
-          "position": "C",
-          "status": "Questionable",
-          "severity": 0.35,
-          "snap_share": 0.066,
-          "impact_score": 30,
-          "impact_tier": "Moderate"
-        },
-        {
-          "player": "Stefon Diggs",
-          "position": "WR",
-          "status": "Questionable",
-          "severity": 0.35,
-          "snap_share": 0.053,
-          "impact_score": 28,
-          "impact_tier": "Moderate"
-        },
-        {
-          "player": "Charles Omenihu",
-          "position": "DE",
-          "status": "Questionable",
-          "severity": 0.35,
-          "snap_share": 0.033,
-          "impact_score": 24,
-          "impact_tier": "Low"
-        }
-      ],
-      "signals": {
-        "rest_days": 7,
-        "record_win_pct": 0.5,
-        "margin_per_game": -0.87,
-        "srs": -2.77,
-        "offense_epa": 10.17,
-        "defense_epa": -25.68,
-        "injury_weight": 4.4,
-        "lost_offense_snap_share": 0.117,
-        "lost_defense_snap_share": 0.067
-      }
-    },
-    "context": {
-      "home_rest": 6,
-      "away_rest": 7,
-      "temperature": 61.5,
-      "wind": 4.5,
-      "temperature_available": false,
-      "wind_available": false,
-      "roof": "open",
-      "weather_source": "Open-Meteo forecast",
-      "dome": false,
-      "outdoor": true,
-      "grass_surface": true,
-      "market_spread": 6.5
-    }
-  },
-  {
-    "home": {
-      "team": "Los Angeles Chargers",
-      "injuries": [
-        {
-          "player": "Daiyan Henley",
-          "position": "LB",
-          "status": "Out",
-          "severity": 1.0,
-          "snap_share": 0.047,
-          "impact_score": 76,
-          "impact_tier": "Critical"
-        },
-        {
-          "player": "Isaiah World",
-          "position": "T",
-          "status": "Out",
-          "severity": 1.0,
-          "snap_share": 0.0,
-          "impact_score": 50,
-          "impact_tier": "High"
-        },
-        {
-          "player": "Tre Harris",
-          "position": "WR",
-          "status": "Questionable",
-          "severity": 0.35,
-          "snap_share": 0.047,
-          "impact_score": 27,
-          "impact_tier": "Moderate"
-        },
-        {
-          "player": "Deane Leonard",
-          "position": "CB",
           "status": "Questionable",
           "severity": 0.35,
           "snap_share": 0.011,
@@ -529,49 +216,348 @@
       ],
       "signals": {
         "rest_days": 6,
-        "record_win_pct": 0.2,
-        "margin_per_game": -7.73,
-        "srs": -7.13,
-        "offense_epa": -85.59,
-        "defense_epa": -30.97,
-        "injury_weight": 2.7,
-        "lost_offense_snap_share": 0.016,
-        "lost_defense_snap_share": 0.051
+        "record_win_pct": 0.647,
+        "margin_per_game": 4.53,
+        "srs": 3.76,
+        "offense_epa": 25.08,
+        "defense_epa": 59.11,
+        "injury_weight": 39.4,
+        "lost_offense_snap_share": 0.0,
+        "lost_defense_snap_share": 0.0
       }
     },
     "away": {
-      "team": "Kansas City Chiefs",
+      "team": "Miami Dolphins",
       "injuries": [
         {
-          "player": "Xavier Worthy",
-          "position": "WR",
-          "status": "Out",
-          "severity": 1.0,
-          "snap_share": 0.067,
-          "impact_score": 87,
-          "impact_tier": "Critical"
-        },
-        {
-          "player": "Felix Anudike-Uzomah",
-          "position": "DE",
-          "status": "Out",
-          "severity": 1.0,
-          "snap_share": 0.043,
-          "impact_score": 74,
-          "impact_tier": "High"
-        },
-        {
-          "player": "Jadon Canady",
+          "player": "Xavien Howard",
           "position": "CB",
           "status": "Out",
           "severity": 1.0,
-          "snap_share": 0.007,
-          "impact_score": 54,
+          "snap_share": 0.061,
+          "impact_score": 84,
+          "impact_tier": "Critical"
+        },
+        {
+          "player": "DeShon Elliott",
+          "position": "S",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.076,
+          "impact_score": 32,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "Jevon Holland",
+          "position": "S",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.058,
+          "impact_score": 29,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "Jaylen Waddle",
+          "position": "WR",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.051,
+          "impact_score": 27,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "Raheem Mostert",
+          "position": "RB",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.046,
+          "impact_score": 26,
+          "impact_tier": "Moderate"
+        }
+      ],
+      "signals": {
+        "rest_days": 6,
+        "record_win_pct": 0.647,
+        "margin_per_game": 6.18,
+        "srs": 4.42,
+        "offense_epa": 87.61,
+        "defense_epa": 22.0,
+        "injury_weight": 58.95,
+        "lost_offense_snap_share": 0.0,
+        "lost_defense_snap_share": 0.0
+      }
+    },
+    "context": {
+      "home_rest": 6,
+      "away_rest": 6,
+      "temperature": -4.0,
+      "wind": 19.0,
+      "temperature_available": true,
+      "wind_available": true,
+      "roof": "open",
+      "weather_source": "NFLverse recorded",
+      "dome": false,
+      "outdoor": true,
+      "grass_surface": true,
+      "market_spread": 4.5
+    }
+  },
+  {
+    "home": {
+      "team": "Dallas Cowboys",
+      "injuries": [
+        {
+          "player": "Cooper Rush",
+          "position": "QB",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.005,
+          "impact_score": 19,
+          "impact_tier": "Low"
+        }
+      ],
+      "signals": {
+        "rest_days": 7,
+        "record_win_pct": 0.706,
+        "margin_per_game": 11.41,
+        "srs": 9.18,
+        "offense_epa": 102.08,
+        "defense_epa": 72.69,
+        "injury_weight": 30.3,
+        "lost_offense_snap_share": 0.0,
+        "lost_defense_snap_share": 0.0
+      }
+    },
+    "away": {
+      "team": "Green Bay Packers",
+      "injuries": [
+        {
+          "player": "A.J. Dillon",
+          "position": "RB",
+          "status": "Doubtful",
+          "severity": 0.8,
+          "snap_share": 0.041,
+          "impact_score": 58,
           "impact_tier": "High"
         },
         {
-          "player": "Omarr Norman-Lott",
+          "player": "Christian Watson",
+          "position": "WR",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.037,
+          "impact_score": 25,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "Jaire Alexander",
+          "position": "CB",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.036,
+          "impact_score": 25,
+          "impact_tier": "Moderate"
+        }
+      ],
+      "signals": {
+        "rest_days": 7,
+        "record_win_pct": 0.529,
+        "margin_per_game": 1.94,
+        "srs": 1.18,
+        "offense_epa": 55.75,
+        "defense_epa": -5.78,
+        "injury_weight": 63.85,
+        "lost_offense_snap_share": 0.0,
+        "lost_defense_snap_share": 0.0
+      }
+    },
+    "context": {
+      "home_rest": 7,
+      "away_rest": 7,
+      "temperature": 72.0,
+      "wind": 0.0,
+      "temperature_available": false,
+      "wind_available": false,
+      "roof": "closed",
+      "weather_source": "Indoor baseline",
+      "dome": true,
+      "outdoor": false,
+      "grass_surface": false,
+      "market_spread": 7.0
+    }
+  },
+  {
+    "home": {
+      "team": "Detroit Lions",
+      "injuries": [
+        {
+          "player": "Jerry Jacobs",
+          "position": "CB",
+          "status": "Out",
+          "severity": 1.0,
+          "snap_share": 0.062,
+          "impact_score": 84,
+          "impact_tier": "Critical"
+        },
+        {
+          "player": "Kalif Raymond",
+          "position": "WR",
+          "status": "Out",
+          "severity": 1.0,
+          "snap_share": 0.027,
+          "impact_score": 65,
+          "impact_tier": "High"
+        },
+        {
+          "player": "James Mitchell",
+          "position": "TE",
+          "status": "Out",
+          "severity": 1.0,
+          "snap_share": 0.012,
+          "impact_score": 57,
+          "impact_tier": "High"
+        },
+        {
+          "player": "James Houston",
+          "position": "LB",
+          "status": "Out",
+          "severity": 1.0,
+          "snap_share": 0.003,
+          "impact_score": 51,
+          "impact_tier": "High"
+        },
+        {
+          "player": "Sam LaPorta",
+          "position": "TE",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.076,
+          "impact_score": 32,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "John Cominsky",
+          "position": "DE",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.047,
+          "impact_score": 27,
+          "impact_tier": "Moderate"
+        }
+      ],
+      "signals": {
+        "rest_days": 7,
+        "record_win_pct": 0.706,
+        "margin_per_game": 3.88,
+        "srs": 4.26,
+        "offense_epa": 79.4,
+        "defense_epa": -0.95,
+        "injury_weight": 67.75,
+        "lost_offense_snap_share": 0.0,
+        "lost_defense_snap_share": 0.0
+      }
+    },
+    "away": {
+      "team": "Los Angeles Rams",
+      "injuries": [
+        {
+          "player": "Jordan Fuller",
+          "position": "S",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.085,
+          "impact_score": 34,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "Kevin Dotson",
+          "position": "G",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.07,
+          "impact_score": 31,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "Tyler Higbee",
+          "position": "TE",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.069,
+          "impact_score": 31,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "Joseph Noteboom",
+          "position": "T",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.045,
+          "impact_score": 26,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "Bobby Brown",
           "position": "DT",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.025,
+          "impact_score": 22,
+          "impact_tier": "Low"
+        },
+        {
+          "player": "Troy Reeder",
+          "position": "LB",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.015,
+          "impact_score": 20,
+          "impact_tier": "Low"
+        }
+      ],
+      "signals": {
+        "rest_days": 7,
+        "record_win_pct": 0.588,
+        "margin_per_game": 1.59,
+        "srs": 3.01,
+        "offense_epa": 57.94,
+        "defense_epa": -0.33,
+        "injury_weight": 34.65,
+        "lost_offense_snap_share": 0.0,
+        "lost_defense_snap_share": 0.0
+      }
+    },
+    "context": {
+      "home_rest": 7,
+      "away_rest": 7,
+      "temperature": 72.0,
+      "wind": 0.0,
+      "temperature_available": false,
+      "wind_available": false,
+      "roof": "closed",
+      "weather_source": "Indoor baseline",
+      "dome": true,
+      "outdoor": false,
+      "grass_surface": false,
+      "market_spread": 3.5
+    }
+  },
+  {
+    "home": {
+      "team": "Buffalo Bills",
+      "injuries": [
+        {
+          "player": "Taylor Rapp",
+          "position": "S",
+          "status": "Out",
+          "severity": 1.0,
+          "snap_share": 0.036,
+          "impact_score": 70,
+          "impact_tier": "High"
+        },
+        {
+          "player": "Gabe Davis",
+          "position": "WR",
           "status": "Out",
           "severity": 1.0,
           "snap_share": 0.0,
@@ -579,463 +565,185 @@
           "impact_tier": "High"
         },
         {
-          "player": "R Mason Thomas",
-          "position": "DE",
+          "player": "Tyrel Dodson",
+          "position": "LB",
           "status": "Questionable",
           "severity": 0.35,
-          "snap_share": 0.035,
-          "impact_score": 24,
-          "impact_tier": "Low"
+          "snap_share": 0.047,
+          "impact_score": 27,
+          "impact_tier": "Moderate"
         },
         {
-          "player": "L'Jarius Sneed",
+          "player": "Rasul Douglas",
           "position": "CB",
           "status": "Questionable",
           "severity": 0.35,
-          "snap_share": 0.026,
-          "impact_score": 23,
-          "impact_tier": "Low"
+          "snap_share": 0.043,
+          "impact_score": 26,
+          "impact_tier": "Moderate"
         }
       ],
       "signals": {
-        "rest_days": 6,
-        "record_win_pct": 0.667,
-        "margin_per_game": 7.33,
-        "srs": 7.14,
-        "offense_epa": 68.93,
-        "defense_epa": 73.2,
-        "injury_weight": 4.7,
-        "lost_offense_snap_share": 0.067,
-        "lost_defense_snap_share": 0.071
-      }
-    },
-    "context": {
-      "home_rest": 6,
-      "away_rest": 6,
-      "temperature": 72.0,
-      "wind": 0.0,
-      "temperature_available": false,
-      "wind_available": false,
-      "roof": "closed",
-      "weather_source": "Indoor baseline",
-      "dome": true,
-      "outdoor": false,
-      "grass_surface": false,
-      "market_spread": -7.0
-    }
-  },
-  {
-    "home": {
-      "team": "Miami Dolphins",
-      "injuries": [],
-      "signals": {
-        "rest_days": 7,
-        "record_win_pct": 0.067,
-        "margin_per_game": -10.93,
-        "srs": -8.59,
-        "offense_epa": -81.29,
-        "defense_epa": -61.84,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "away": {
-      "team": "Buffalo Bills",
-      "injuries": [],
-      "signals": {
-        "rest_days": 9,
-        "record_win_pct": 0.867,
-        "margin_per_game": 7.93,
-        "srs": 8.83,
-        "offense_epa": 126.45,
-        "defense_epa": -22.81,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "context": {
-      "home_rest": 7,
-      "away_rest": 9,
-      "temperature": 73.3,
-      "wind": 3.6,
-      "temperature_available": false,
-      "wind_available": false,
-      "roof": "open",
-      "weather_source": "Open-Meteo forecast",
-      "dome": false,
-      "outdoor": true,
-      "grass_surface": true,
-      "market_spread": -15.5
-    }
-  },
-  {
-    "home": {
-      "team": "New England Patriots",
-      "injuries": [],
-      "signals": {
-        "rest_days": 7,
-        "record_win_pct": 0.533,
-        "margin_per_game": -1.73,
-        "srs": 1.11,
-        "offense_epa": 6.44,
-        "defense_epa": -25.39,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "away": {
-      "team": "Denver Broncos",
-      "injuries": [],
-      "signals": {
-        "rest_days": 9,
-        "record_win_pct": 0.733,
-        "margin_per_game": 2.27,
-        "srs": 3.53,
-        "offense_epa": 5.62,
-        "defense_epa": -2.22,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "context": {
-      "home_rest": 7,
-      "away_rest": 9,
-      "temperature": 32.0,
-      "wind": 9.1,
-      "temperature_available": false,
-      "wind_available": false,
-      "roof": "open",
-      "weather_source": "Open-Meteo forecast",
-      "dome": false,
-      "outdoor": true,
-      "grass_surface": false,
-      "market_spread": -2.5
-    }
-  },
-  {
-    "home": {
-      "team": "New York Jets",
-      "injuries": [],
-      "signals": {
-        "rest_days": 7,
-        "record_win_pct": 0.4,
-        "margin_per_game": 0.47,
-        "srs": -0.28,
-        "offense_epa": 19.91,
-        "defense_epa": -8.17,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "away": {
-      "team": "Minnesota Vikings",
-      "injuries": [],
-      "signals": {
         "rest_days": 8,
-        "record_win_pct": 0.667,
-        "margin_per_game": 2.87,
-        "srs": 4.13,
-        "offense_epa": -53.24,
-        "defense_epa": 54.44,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "context": {
-      "home_rest": 7,
-      "away_rest": 8,
-      "temperature": 35.4,
-      "wind": 12.8,
-      "temperature_available": false,
-      "wind_available": false,
-      "roof": "open",
-      "weather_source": "Open-Meteo forecast",
-      "dome": false,
-      "outdoor": true,
-      "grass_surface": false,
-      "market_spread": -3.5
-    }
-  },
-  {
-    "home": {
-      "team": "Tampa Bay Buccaneers",
-      "injuries": [],
-      "signals": {
-        "rest_days": 7,
-        "record_win_pct": 0.4,
-        "margin_per_game": 0.67,
-        "srs": 0.71,
-        "offense_epa": -24.02,
-        "defense_epa": 35.24,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "away": {
-      "team": "Los Angeles Rams",
-      "injuries": [],
-      "signals": {
-        "rest_days": 9,
-        "record_win_pct": 0.533,
-        "margin_per_game": 3.47,
-        "srs": 3.2,
-        "offense_epa": 47.24,
-        "defense_epa": 33.22,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "context": {
-      "home_rest": 7,
-      "away_rest": 9,
-      "temperature": 68.3,
-      "wind": 7.4,
-      "temperature_available": false,
-      "wind_available": false,
-      "roof": "open",
-      "weather_source": "Open-Meteo forecast",
-      "dome": false,
-      "outdoor": true,
-      "grass_surface": true,
-      "market_spread": -3.5
-    }
-  },
-  {
-    "home": {
-      "team": "Tennessee Titans",
-      "injuries": [],
-      "signals": {
-        "rest_days": 7,
-        "record_win_pct": 0.2,
-        "margin_per_game": -7.33,
-        "srs": -8.14,
-        "offense_epa": -6.0,
-        "defense_epa": -90.77,
-        "injury_weight": 0.0,
+        "record_win_pct": 0.647,
+        "margin_per_game": 8.24,
+        "srs": 6.48,
+        "offense_epa": 121.15,
+        "defense_epa": 40.69,
+        "injury_weight": 28.9,
         "lost_offense_snap_share": 0.0,
         "lost_defense_snap_share": 0.0
       }
     },
     "away": {
       "team": "Pittsburgh Steelers",
-      "injuries": [],
-      "signals": {
-        "rest_days": 7,
-        "record_win_pct": 0.567,
-        "margin_per_game": 0.67,
-        "srs": 0.26,
-        "offense_epa": -69.46,
-        "defense_epa": 52.26,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "context": {
-      "home_rest": 7,
-      "away_rest": 7,
-      "temperature": 53.3,
-      "wind": 8.2,
-      "temperature_available": false,
-      "wind_available": false,
-      "roof": "open",
-      "weather_source": "Open-Meteo forecast",
-      "dome": false,
-      "outdoor": true,
-      "grass_surface": true,
-      "market_spread": -2.5
-    }
-  },
-  {
-    "home": {
-      "team": "Arizona Cardinals",
-      "injuries": [],
-      "signals": {
-        "rest_days": 7,
-        "record_win_pct": 0.267,
-        "margin_per_game": -12.47,
-        "srs": -11.18,
-        "offense_epa": -72.7,
-        "defense_epa": -89.71,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "away": {
-      "team": "Las Vegas Raiders",
-      "injuries": [],
-      "signals": {
-        "rest_days": 7,
-        "record_win_pct": 0.4,
-        "margin_per_game": -4.47,
-        "srs": -4.1,
-        "offense_epa": 0.09,
-        "defense_epa": -86.21,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "context": {
-      "home_rest": 7,
-      "away_rest": 7,
-      "temperature": 72.0,
-      "wind": 0.0,
-      "temperature_available": false,
-      "wind_available": false,
-      "roof": "closed",
-      "weather_source": "Indoor baseline",
-      "dome": true,
-      "outdoor": false,
-      "grass_surface": true,
-      "market_spread": -4.5
-    }
-  },
-  {
-    "home": {
-      "team": "Chicago Bears",
-      "injuries": [],
+      "injuries": [
+        {
+          "player": "T.J. Watt",
+          "position": "LB",
+          "status": "Out",
+          "severity": 1.0,
+          "snap_share": 0.075,
+          "impact_score": 92,
+          "impact_tier": "Critical"
+        }
+      ],
       "signals": {
         "rest_days": 9,
-        "record_win_pct": 0.8,
-        "margin_per_game": 5.93,
-        "srs": 7.17,
-        "offense_epa": 44.57,
-        "defense_epa": 10.49,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "away": {
-      "team": "Detroit Lions",
-      "injuries": [],
-      "signals": {
-        "rest_days": 6,
-        "record_win_pct": 0.8,
-        "margin_per_game": 5.93,
-        "srs": 5.31,
-        "offense_epa": 91.39,
-        "defense_epa": -19.75,
-        "injury_weight": 0.0,
+        "record_win_pct": 0.588,
+        "margin_per_game": -1.18,
+        "srs": 0.7,
+        "offense_epa": -60.73,
+        "defense_epa": 32.72,
+        "injury_weight": 35.65,
         "lost_offense_snap_share": 0.0,
         "lost_defense_snap_share": 0.0
       }
     },
     "context": {
-      "home_rest": 9,
-      "away_rest": 6,
-      "temperature": 41.6,
-      "wind": 15.1,
-      "temperature_available": false,
-      "wind_available": false,
+      "home_rest": 8,
+      "away_rest": 9,
+      "temperature": 17.0,
+      "wind": 10.0,
+      "temperature_available": true,
+      "wind_available": true,
       "roof": "open",
-      "weather_source": "Open-Meteo forecast",
+      "weather_source": "NFLverse recorded",
       "dome": false,
       "outdoor": true,
-      "grass_surface": true,
-      "market_spread": 5.5
+      "grass_surface": false,
+      "market_spread": 10.0
     }
   },
   {
     "home": {
-      "team": "San Francisco 49ers",
-      "injuries": [],
+      "team": "Tampa Bay Buccaneers",
+      "injuries": [
+        {
+          "player": "Mike Greene",
+          "position": "DT",
+          "status": "Out",
+          "severity": 1.0,
+          "snap_share": 0.014,
+          "impact_score": 58,
+          "impact_tier": "High"
+        },
+        {
+          "player": "Baker Mayfield",
+          "position": "QB",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.091,
+          "impact_score": 35,
+          "impact_tier": "Moderate"
+        },
+        {
+          "player": "K.J. Britt",
+          "position": "LB",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.013,
+          "impact_score": 20,
+          "impact_tier": "Low"
+        },
+        {
+          "player": "Josh Hayes",
+          "position": "CB",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.002,
+          "impact_score": 18,
+          "impact_tier": "Low"
+        }
+      ],
       "signals": {
-        "rest_days": 7,
-        "record_win_pct": 0.867,
-        "margin_per_game": 9.13,
-        "srs": 8.46,
-        "offense_epa": 142.87,
-        "defense_epa": 17.8,
-        "injury_weight": 0.0,
+        "rest_days": 8,
+        "record_win_pct": 0.529,
+        "margin_per_game": 1.35,
+        "srs": 1.09,
+        "offense_epa": -17.46,
+        "defense_epa": 12.68,
+        "injury_weight": 55.55,
         "lost_offense_snap_share": 0.0,
         "lost_defense_snap_share": 0.0
       }
     },
     "away": {
       "team": "Philadelphia Eagles",
-      "injuries": [],
+      "injuries": [
+        {
+          "player": "A.J. Brown",
+          "position": "WR",
+          "status": "Out",
+          "severity": 1.0,
+          "snap_share": 0.081,
+          "impact_score": 95,
+          "impact_tier": "Critical"
+        },
+        {
+          "player": "Sydney Brown",
+          "position": "S",
+          "status": "Out",
+          "severity": 1.0,
+          "snap_share": 0.026,
+          "impact_score": 65,
+          "impact_tier": "High"
+        },
+        {
+          "player": "Reed Blankenship",
+          "position": "S",
+          "status": "Questionable",
+          "severity": 0.35,
+          "snap_share": 0.074,
+          "impact_score": 32,
+          "impact_tier": "Moderate"
+        }
+      ],
       "signals": {
-        "rest_days": 10,
-        "record_win_pct": 0.267,
-        "margin_per_game": -7.27,
-        "srs": -8.1,
-        "offense_epa": -80.93,
-        "defense_epa": -65.94,
-        "injury_weight": 0.0,
+        "rest_days": 8,
+        "record_win_pct": 0.647,
+        "margin_per_game": 0.29,
+        "srs": -0.13,
+        "offense_epa": 65.48,
+        "defense_epa": -76.7,
+        "injury_weight": 48.5,
         "lost_offense_snap_share": 0.0,
         "lost_defense_snap_share": 0.0
       }
     },
     "context": {
-      "home_rest": 7,
-      "away_rest": 10,
-      "temperature": 53.9,
-      "wind": 4.4,
-      "temperature_available": false,
-      "wind_available": false,
+      "home_rest": 8,
+      "away_rest": 8,
+      "temperature": 65.0,
+      "wind": 2.0,
+      "temperature_available": true,
+      "wind_available": true,
       "roof": "open",
-      "weather_source": "Open-Meteo forecast",
+      "weather_source": "NFLverse recorded",
       "dome": false,
       "outdoor": true,
       "grass_surface": true,
-      "market_spread": 15.5
-    }
-  },
-  {
-    "home": {
-      "team": "Green Bay Packers",
-      "injuries": [],
-      "signals": {
-        "rest_days": 10,
-        "record_win_pct": 0.533,
-        "margin_per_game": 1.4,
-        "srs": 3.17,
-        "offense_epa": 43.3,
-        "defense_epa": 10.33,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "away": {
-      "team": "Houston Texans",
-      "injuries": [],
-      "signals": {
-        "rest_days": 11,
-        "record_win_pct": 0.4,
-        "margin_per_game": 2.13,
-        "srs": 0.8,
-        "offense_epa": 2.16,
-        "defense_epa": 24.76,
-        "injury_weight": 0.0,
-        "lost_offense_snap_share": 0.0,
-        "lost_defense_snap_share": 0.0
-      }
-    },
-    "context": {
-      "home_rest": 10,
-      "away_rest": 11,
-      "temperature": 41.0,
-      "wind": 16.2,
-      "temperature_available": false,
-      "wind_available": false,
-      "roof": "open",
-      "weather_source": "Open-Meteo forecast",
-      "dome": false,
-      "outdoor": true,
-      "grass_surface": true,
-      "market_spread": 3.5
+      "market_spread": -2.5
     }
   }
 ]
