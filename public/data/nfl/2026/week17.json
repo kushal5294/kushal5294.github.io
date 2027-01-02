@@ -2,81 +2,113 @@
   {
     "home_team": "Cincinnati Bengals",
     "away_team": "Baltimore Ravens",
-    "diff": 0.095
+    "diff": 9.312,
+    "winner_probability": 0.832,
+    "winner_confidence_pct": 83.2
   },
   {
     "home_team": "Atlanta Falcons",
     "away_team": "New Orleans Saints",
-    "diff": 7.542
+    "diff": 4.672,
+    "winner_probability": 0.6654,
+    "winner_confidence_pct": 66.5
   },
   {
     "home_team": "Carolina Panthers",
     "away_team": "Seattle Seahawks",
-    "diff": 4.884
+    "diff": -0.007,
+    "winner_probability": 0.5579,
+    "winner_confidence_pct": 55.8
   },
   {
     "home_team": "Cleveland Browns",
     "away_team": "Indianapolis Colts",
-    "diff": 9.989
+    "diff": 10.379,
+    "winner_probability": 0.8593,
+    "winner_confidence_pct": 85.9
   },
   {
     "home_team": "Dallas Cowboys",
     "away_team": "New York Giants",
-    "diff": 10.548
+    "diff": 9.955,
+    "winner_probability": 0.8489,
+    "winner_confidence_pct": 84.9
   },
   {
     "home_team": "Jacksonville Jaguars",
     "away_team": "Washington Commanders",
-    "diff": 9.868
+    "diff": 8.968,
+    "winner_probability": 0.8223,
+    "winner_confidence_pct": 82.2
   },
   {
     "home_team": "Los Angeles Chargers",
     "away_team": "Kansas City Chiefs",
-    "diff": -1.082
+    "diff": -7.974,
+    "winner_probability": 0.858,
+    "winner_confidence_pct": 85.8
   },
   {
     "home_team": "Miami Dolphins",
     "away_team": "Buffalo Bills",
-    "diff": 0.809
+    "diff": -8.975,
+    "winner_probability": 0.8803,
+    "winner_confidence_pct": 88.0
   },
   {
     "home_team": "New England Patriots",
     "away_team": "Denver Broncos",
-    "diff": 8.683
+    "diff": 3.319,
+    "winner_probability": 0.6038,
+    "winner_confidence_pct": 60.4
   },
   {
     "home_team": "New York Jets",
     "away_team": "Minnesota Vikings",
-    "diff": 9.741
+    "diff": 7.012,
+    "winner_probability": 0.759,
+    "winner_confidence_pct": 75.9
   },
   {
     "home_team": "Tampa Bay Buccaneers",
     "away_team": "Los Angeles Rams",
-    "diff": -9.818
+    "diff": 0.601,
+    "winner_probability": 0.4718,
+    "winner_confidence_pct": 47.2
   },
   {
     "home_team": "Tennessee Titans",
     "away_team": "Pittsburgh Steelers",
-    "diff": 7.577
+    "diff": 4.346,
+    "winner_probability": 0.651,
+    "winner_confidence_pct": 65.1
   },
   {
     "home_team": "Arizona Cardinals",
     "away_team": "Las Vegas Raiders",
-    "diff": 10.516
+    "diff": -0.294,
+    "winner_probability": 0.5717,
+    "winner_confidence_pct": 57.2
   },
   {
     "home_team": "Chicago Bears",
     "away_team": "Detroit Lions",
-    "diff": -7.917
+    "diff": 1.26,
+    "winner_probability": 0.5042,
+    "winner_confidence_pct": 50.4
   },
   {
     "home_team": "San Francisco 49ers",
     "away_team": "Philadelphia Eagles",
-    "diff": 10.574
+    "diff": 16.015,
+    "winner_probability": 0.9487,
+    "winner_confidence_pct": 94.9
   },
   {
     "home_team": "Green Bay Packers",
     "away_team": "Houston Texans",
-    "diff": -6.745
+    "diff": 5.827,
+    "winner_probability": 0.7139,
+    "winner_confidence_pct": 71.4
   }
 ]
